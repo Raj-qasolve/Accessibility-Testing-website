@@ -1,0 +1,9 @@
+{
+  "name": "wcag-accessibility-test-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample webpage application for testing WCAG accessibility rules",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

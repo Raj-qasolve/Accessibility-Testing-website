@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WCAG Accessibility Test Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <h1>WCAG Accessibility Test Lab</h1>
+    <p>Use this sample page to test accessible and intentionally problematic patterns.</p>
+    <div class="actions">
+      <button id="themeToggle" type="button" aria-pressed="false">Toggle High Contrast</button>
+      <button id="problemToggle" type="button" aria-expanded="false" aria-controls="problem-area">
+        Show Intentional Issues
+      </button>
+    </div>
+  </header>
+
+  <nav aria-label="Primary">
+    <ul class="nav-list">
+      <li><a href="#perceivable">Perceivable</a></li>
+      <li><a href="#operable">Operable</a></li>
+      <li><a href="#understandable">Understandable</a></li>
+      <li><a href="#robust">Robust</a></li>
+      <li><a href="#form-tests">Form Tests</a></li>
+      <li><a href="#media-tests">Media Tests</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+    <section id="automation-failure-zone" aria-labelledby="automation-failure-heading">
+      <h2 id="automation-failure-heading">Automation Failure Zone (Intentional)</h2>
+      <p>These samples intentionally fail common automated WCAG checks.</p>
+      <div class="card-grid problem-grid">
+        <article class="card issue-card">
+          <h3>Image Missing Alt 1</h3>
+          <img id="fail-image-alt" src="https://via.placeholder.com/260x110.png?text=Image+Content" >
+        </article>
+        <!-- <article class="card issue-card">
+          <h3>Image Missing Alt 2</h3>
+          <img id="fail-image-alt" src="https://via.placeholder.com/260x110.png?text=Image+Content" alt="A detailed description of the image content">
+        </article>
+        <article class="card issue-card">
+          <h3>Image Missing Alt 3</h3>
+          <img id="fail-image-alt" src="https://via.placeholder.com/260x110.png?text=Image+Content" >
+        </article>
+        <article class="card issue-card">
+          <h3>Image Missing Alt 4</h3>
+          <img id="fail-image-alt" src="https://via.placeholder.com/260x110.png?text=Image+Content" >
+        </article> -->
+
+        <article class="card issue-card">
+          <h3>Input Missing Label</h3>
+          <input id="fail-input-label" type="text" placeholder="No label provided">
+        </article>
+
+        <article class="card issue-card">
+          <h3>Button Missing Name</h3>
+          <button id="fail-button-name" type="button"><span aria-hidden="true">Missing Name</span></button>
+        </article>
+
+        <article class="card issue-card">
+          <h3>Iframe Missing Title</h3>
+          <iframe id="fail-iframe-title" src="https://example.com" width="280" height="120"></iframe>
+        </article>
+
+        <article class="card issue-card">
+          <h3>Focusable Element in aria-hidden Container</h3>
+          <div id="fail-hidden-focus-wrapper" aria-hidden="true">
+            <a id="fail-hidden-focus-link" href="#perceivable">Focusable but hidden from accessibility tree</a>
+          </div>
+        </article>
+
+        <article class="card issue-card">
+          <h3>Duplicate ID Elements</h3>
+          <input id="duplicate-field" type="text" placeholder="First duplicate id">
+          <input id="duplicate-field" type="text" placeholder="Second duplicate id">
+        </article>
+      </div>
+    </section>
+
+    <section id="perceivable" aria-labelledby="perceivable-heading">
+      <h2 id="perceivable-heading">Perceivable</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Text Alternatives</h3>
+          <p>Image with proper alternative text:</p>
+          <img
+            src="https://via.placeholder.com/360x120.png?text=Accessible+Sample+Image"
+            alt="Blue banner with text saying Accessible Sample Image">
+        </article>
+
+        <article class="card">
+          <h3>Headings and Structure</h3>
+          <p>This section follows heading hierarchy and meaningful grouping.</p>
+          <h4>Subsection</h4>
+          <p>Screen readers should identify this as a child heading under Perceivable.</p>
+        </article>
+
+        <article class="card">
+          <h3>Color and Contrast</h3>
+          <p class="good-contrast">This text is designed with stronger contrast.</p>
+          <p class="color-only">
+            Status uses color and text: <span class="status-pass">Passed</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="operable" aria-labelledby="operable-heading">
+      <h2 id="operable-heading">Operable</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Keyboard Access</h3>
+          <p>Use <kbd>Tab</kbd> to reach all controls, including the custom widget below.</p>
+          <button type="button" id="announceBtn">Activate Action</button>
+          <p id="announceRegion" aria-live="polite" class="sr-status"></p>
+        </article>
+
+        <article class="card">
+          <h3>Focus Visibility</h3>
+          <p>Focus indicators should be obvious and consistent.</p>
+          <a href="#form-tests" class="button-link">Jump to Form Tests</a>
+        </article>
+
+        <article class="card">
+          <h3>Custom Widget (Tabs)</h3>
+          <div class="tabs" role="tablist" aria-label="Sample tabs">
+            <button role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">Overview</button>
+            <button role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">Guidance</button>
+            <button role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">Checklist</button>
+          </div>
+          <div id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+            <p>Tab panels are keyboard operable with Left/Right arrow keys.</p>
+          </div>
+          <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+            <p>Press Home/End to jump to first/last tab.</p>
+          </div>
+          <div id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+            <ul>
+              <li>Keyboard support</li>
+              <li>Roles and state updates</li>
+              <li>Visible focus</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="understandable" aria-labelledby="understandable-heading">
+      <h2 id="understandable-heading">Understandable</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Readable Instructions</h3>
+          <p>Provide clear labels and simple language for user tasks.</p>
+          <details>
+            <summary>Expand plain-language guidance</summary>
+            <p>Every control should have a visible name and, where needed, helper text.</p>
+          </details>
+        </article>
+
+        <article class="card">
+          <h3>Error Prevention</h3>
+          <p>The form below validates required fields and announces errors.</p>
+        </article>
+
+        <article class="card">
+          <h3>Consistent Navigation</h3>
+          <p>The same navigation order appears across sections for predictability.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="robust" aria-labelledby="robust-heading">
+      <h2 id="robust-heading">Robust</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Semantic HTML</h3>
+          <p>Landmarks and native controls improve assistive tech compatibility.</p>
+        </article>
+
+        <article class="card">
+          <h3>Status Messages</h3>
+          <button type="button" id="saveBtn">Simulate Save</button>
+          <p id="saveStatus" role="status" aria-live="polite"></p>
+        </article>
+
+        <article class="card">
+          <h3>Accessible Table</h3>
+          <table>
+            <caption>Quarterly Accessibility Fixes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Quarter</th>
+                <th scope="col">Issues Found</th>
+                <th scope="col">Issues Resolved</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Q1</th>
+                <td>38</td>
+                <td>30</td>
+              </tr>
+              <tr>
+                <th scope="row">Q2</th>
+                <td>22</td>
+                <td>21</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+    </section>
+
+    <section id="form-tests" aria-labelledby="form-heading">
+      <h2 id="form-heading">Form Tests</h2>
+      <form id="sampleForm" novalidate>
+        <div class="field">
+          <label for="fullName">Full Name <span aria-hidden="true">*</span></label>
+          <input id="fullName" name="fullName" autocomplete="name" required aria-describedby="nameHelp">
+          <p id="nameHelp" class="hint">Enter your first and last name.</p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+
+        <fieldset class="field">
+          <legend>Preferred Contact Method</legend>
+          <label><input type="radio" name="contactMethod" value="email" required> Email</label>
+          <label><input type="radio" name="contactMethod" value="phone"> Phone</label>
+        </fieldset>
+
+        <div class="field">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" rows="4"></textarea>
+        </div>
+
+        <button type="submit">Submit Form</button>
+        <div id="formErrors" role="alert" aria-live="assertive"></div>
+      </form>
+    </section>
+
+    <section id="media-tests" aria-labelledby="media-heading">
+      <h2 id="media-heading">Media Tests</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Audio Transcript</h3>
+          <audio controls>
+            <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <p><a href="https://www.w3.org/WAI/media/av/transcripts/" target="_blank" rel="noopener noreferrer">Example transcript guidance</a></p>
+        </article>
+
+        <article class="card">
+          <h3>Video Captions Placeholder</h3>
+          <p>Use this area to test a local video with captions and audio description tracks.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="problem-area" hidden aria-labelledby="problem-heading">
+      <h2 id="problem-heading">Intentional Accessibility Issues for Testing</h2>
+      <p>These samples are intentionally incorrect to trigger WCAG violations.</p>
+
+      <div class="card-grid problem-grid">
+        <article class="card issue-card">
+          <h3>Missing Alt Text</h3>
+          <img src="https://via.placeholder.com/220x100.png?text=No+Alt" alt="">
+        </article>
+
+        <article class="card issue-card">
+          <h3>Low Contrast Text</h3>
+          <p class="bad-contrast">This text likely fails contrast requirements.</p>
+        </article>
+
+        <article class="card issue-card">
+          <h3>Ambiguous Link</h3>
+          <p><a href="https://example.com" target="_blank" rel="noopener noreferrer">Click here</a></p>
+        </article>
+
+        <article class="card issue-card">
+          <h3>Form Field Without Label</h3>
+          <input type="text" placeholder="No visible or programmatic label">
+        </article>
+
+        <article class="card issue-card">
+          <h3>Keyboard Trap Simulation</h3>
+          <div class="trap-box" tabindex="0">
+            This box captures focus incorrectly with JavaScript when activated.
+            <button id="trapBtn" type="button">Activate trap</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for WCAG testing practice across perception, operation, understanding, and robustness.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
